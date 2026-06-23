@@ -1,0 +1,62 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+int main() {
+    srand(time(0));
+
+    int choice, maxNumber, maxAttempts;
+
+    cout << "===== Number Guessing Game =====" << endl;
+    cout << "1. Easy (1-50, 10 attempts)" << endl;
+    cout << "2. Medium (1-100, 7 attempts)" << endl;
+    cout << "3. Hard (1-200, 5 attempts)" << endl;
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    switch(choice) {
+        case 1:
+            maxNumber = 50;
+            maxAttempts = 10;
+            break;
+        case 2:
+            maxNumber = 100;
+            maxAttempts = 7;
+            break;
+        case 3:
+            maxNumber = 200;
+            maxAttempts = 5;
+            break;
+        default:
+            cout << "Invalid Choice!" << endl;
+            return 0;
+    }
+
+    int secretNumber = rand() % maxNumber + 1;
+    int guess;
+
+    cout << "\nGuess a number between 1 and " << maxNumber << endl;
+
+    for(int i = 1; i <= maxAttempts; i++) {
+        cout << "Attempt " << i << ": ";
+        cin >> guess;
+
+        if(guess == secretNumber) {
+            cout << "Congratulations! You guessed the number." << endl;
+            return 0;
+        }
+        else if(guess < secretNumber) {
+            cout << "Too Low!" << endl;
+        }
+        else {
+            cout << "Too High!" << endl;
+        }
+    }
+
+    cout << "\nGame Over!" << endl;
+    cout << "The correct number was: " << secretNumber << endl;
+
+    return 0;
+}
